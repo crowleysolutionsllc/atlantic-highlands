@@ -1,0 +1,1158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Atlantic Highlands Plumbing & Heating</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy: #0D1B2A;
+    --navy-mid: #1A2E44;
+    --navy-light: #243B55;
+    --gold: #C8A96E;
+    --gold-light: #E2C99A;
+    --gold-pale: #F5EDD8;
+    --cream: #FAF7F2;
+    --white: #FFFFFF;
+    --text-dark: #0D1B2A;
+    --text-mid: #3A4A5C;
+    --text-muted: #6B7B8D;
+    --border: rgba(200,169,110,0.25);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text-dark);
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.25rem 4rem;
+    background: rgba(13,27,42,0.96);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(200,169,110,0.2);
+    transition: padding 0.3s ease;
+  }
+
+  .nav-logo { display: flex; align-items: center; gap: 0.75rem; text-decoration: none; }
+  .nav-logo-svg { height: 48px; width: auto; flex-shrink: 0; }
+  .nav-logo-text { display: flex; flex-direction: column; line-height: 1.15; }
+  .nav-logo-text .t1 { font-family: 'Cormorant Garamond', serif; font-size: 1.15rem; font-weight: 600; color: var(--gold-light); letter-spacing: 0.04em; }
+  .nav-logo-text .t2 { font-family: 'DM Sans', sans-serif; font-size: 0.6rem; font-weight: 300; color: var(--gold); letter-spacing: 0.18em; text-transform: uppercase; }
+  .nav-logo-text .t3 { font-family: 'DM Sans', sans-serif; font-size: 0.55rem; font-weight: 300; color: rgba(200,169,110,0.55); letter-spacing: 0.12em; text-transform: uppercase; }
+
+  .nav-links { display: flex; gap: 2.5rem; align-items: center; }
+  .nav-links a { font-size: 0.78rem; font-weight: 400; color: rgba(255,255,255,0.7); text-decoration: none; letter-spacing: 0.12em; text-transform: uppercase; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--gold-light); }
+
+  .nav-cta {
+    background: transparent;
+    border: 1px solid var(--gold);
+    color: var(--gold-light);
+    padding: 0.55rem 1.4rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.25s;
+    text-decoration: none;
+  }
+  .nav-cta:hover { background: var(--gold); color: var(--navy); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    background: var(--navy);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    padding: 8rem 4rem 5rem;
+  }
+
+  .hero-bg-pattern {
+    position: absolute; inset: 0;
+    background-image:
+      radial-gradient(ellipse 60% 60% at 80% 50%, rgba(200,169,110,0.06) 0%, transparent 70%),
+      repeating-linear-gradient(45deg, transparent, transparent 60px, rgba(200,169,110,0.015) 60px, rgba(200,169,110,0.015) 61px);
+    pointer-events: none;
+  }
+
+  .hero-accent-line {
+    position: absolute; left: 0; top: 0; bottom: 0; width: 4px;
+    background: linear-gradient(to bottom, transparent 0%, var(--gold) 30%, var(--gold) 70%, transparent 100%);
+  }
+
+  .hero-eyebrow {
+    font-size: 0.72rem; font-weight: 500; letter-spacing: 0.25em; text-transform: uppercase;
+    color: var(--gold);
+    display: flex; align-items: center; gap: 1rem;
+    margin-bottom: 2rem;
+    opacity: 0; animation: fadeUp 0.8s 0.2s forwards;
+  }
+  .hero-eyebrow::before { content: ''; display: inline-block; width: 32px; height: 1px; background: var(--gold); }
+
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3rem, 7vw, 6.5rem);
+    font-weight: 300;
+    line-height: 1.05;
+    color: var(--white);
+    margin-bottom: 0.2em;
+    opacity: 0; animation: fadeUp 0.8s 0.35s forwards;
+  }
+  .hero-title em { font-style: italic; color: var(--gold-light); }
+
+  .hero-subtitle {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.2rem, 2.5vw, 1.9rem);
+    font-weight: 300;
+    color: rgba(255,255,255,0.55);
+    margin-bottom: 3rem;
+    opacity: 0; animation: fadeUp 0.8s 0.5s forwards;
+    letter-spacing: 0.02em;
+  }
+
+  .hero-ctas {
+    display: flex; gap: 1.25rem; flex-wrap: wrap;
+    opacity: 0; animation: fadeUp 0.8s 0.65s forwards;
+  }
+
+  .btn-primary {
+    background: var(--gold);
+    color: var(--navy);
+    border: none;
+    padding: 1rem 2.5rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.25s;
+    text-decoration: none;
+    display: inline-block;
+  }
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); }
+
+  .btn-outline {
+    background: transparent;
+    color: rgba(255,255,255,0.8);
+    border: 1px solid rgba(255,255,255,0.3);
+    padding: 1rem 2.5rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 400;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.25s;
+    text-decoration: none;
+    display: inline-block;
+  }
+  .btn-outline:hover { border-color: var(--gold); color: var(--gold-light); transform: translateY(-2px); }
+
+  .hero-stats {
+    position: absolute; bottom: 4rem; right: 4rem;
+    display: flex; gap: 3rem;
+    opacity: 0; animation: fadeUp 0.8s 0.8s forwards;
+  }
+  .stat { text-align: right; }
+  .stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.8rem; font-weight: 300;
+    color: var(--gold-light); line-height: 1;
+  }
+  .stat-label { font-size: 0.7rem; font-weight: 400; color: rgba(255,255,255,0.4); letter-spacing: 0.15em; text-transform: uppercase; margin-top: 0.3rem; }
+
+  .hero-scroll {
+    position: absolute; bottom: 4rem; left: 4rem;
+    display: flex; align-items: center; gap: 0.75rem;
+    font-size: 0.68rem; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(255,255,255,0.3);
+    opacity: 0; animation: fadeUp 0.8s 1s forwards;
+  }
+  .scroll-line { width: 1px; height: 48px; background: linear-gradient(to bottom, rgba(200,169,110,0.6), transparent); animation: scrollPulse 2s infinite; }
+
+  /* TRUST BAR */
+  .trust-bar {
+    background: var(--navy-mid);
+    border-top: 1px solid rgba(200,169,110,0.15);
+    border-bottom: 1px solid rgba(200,169,110,0.15);
+    padding: 1.5rem 4rem;
+    display: flex;
+    gap: 3rem;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .trust-item {
+    display: flex; align-items: center; gap: 0.75rem;
+    font-size: 0.75rem; font-weight: 400; color: rgba(255,255,255,0.55);
+    letter-spacing: 0.08em; text-transform: uppercase;
+  }
+  .trust-icon { color: var(--gold); font-size: 1.1rem; }
+
+  /* SECTION COMMONS */
+  section { padding: 7rem 4rem; }
+
+  .section-label {
+    font-size: 0.68rem; font-weight: 500; letter-spacing: 0.28em; text-transform: uppercase;
+    color: var(--gold);
+    display: flex; align-items: center; gap: 0.75rem;
+    margin-bottom: 1.25rem;
+  }
+  .section-label::before { content: ''; display: inline-block; width: 24px; height: 1px; background: var(--gold); }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    font-weight: 300; line-height: 1.15;
+    color: var(--text-dark);
+  }
+  .section-title em { font-style: italic; }
+
+  .section-title-light { color: var(--white); }
+
+  /* SERVICES */
+  #services { background: var(--cream); }
+
+  .services-intro {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 4rem; align-items: end;
+    margin-bottom: 4.5rem;
+  }
+  .services-desc {
+    font-size: 1.05rem; font-weight: 300; color: var(--text-mid);
+    line-height: 1.8; max-width: 480px;
+  }
+
+  .services-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 1.5px;
+    background: var(--border);
+    border: 1.5px solid var(--border);
+  }
+
+  .service-card {
+    background: var(--white);
+    padding: 2.75rem 2.25rem;
+    transition: all 0.35s ease;
+    cursor: default;
+    position: relative;
+    overflow: hidden;
+  }
+  .service-card::after {
+    content: '';
+    position: absolute; bottom: 0; left: 0; right: 0; height: 3px;
+    background: var(--gold);
+    transform: scaleX(0); transform-origin: left;
+    transition: transform 0.35s ease;
+  }
+  .service-card:hover { background: var(--navy); }
+  .service-card:hover::after { transform: scaleX(1); }
+  .service-card:hover .sc-title { color: var(--white); }
+  .service-card:hover .sc-desc { color: rgba(255,255,255,0.55); }
+  .service-card:hover .sc-icon { color: var(--gold); }
+  .service-card:hover .sc-num { color: rgba(255,255,255,0.08); }
+
+  .sc-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 4rem; font-weight: 300;
+    color: rgba(13,27,42,0.05);
+    line-height: 1;
+    position: absolute; top: 1.5rem; right: 1.5rem;
+    transition: color 0.35s;
+  }
+  .sc-icon { font-size: 1.75rem; margin-bottom: 1.25rem; color: var(--navy); transition: color 0.35s; }
+  .sc-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem; font-weight: 400;
+    color: var(--text-dark); margin-bottom: 0.75rem;
+    transition: color 0.35s; line-height: 1.2;
+  }
+  .sc-desc { font-size: 0.85rem; font-weight: 300; color: var(--text-muted); line-height: 1.75; transition: color 0.35s; }
+
+  /* ABOUT */
+  #about {
+    background: var(--navy);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    padding: 0;
+  }
+
+  .about-img-col {
+    background: var(--navy-light);
+    min-height: 580px;
+    position: relative;
+    overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .about-img-pattern {
+    width: 100%; height: 100%;
+    background-image:
+      repeating-linear-gradient(-45deg, rgba(200,169,110,0.04), rgba(200,169,110,0.04) 1px, transparent 1px, transparent 40px),
+      repeating-linear-gradient(45deg, rgba(200,169,110,0.04), rgba(200,169,110,0.04) 1px, transparent 1px, transparent 40px);
+    display: flex; align-items: center; justify-content: center;
+    flex-direction: column; gap: 2rem;
+  }
+  .about-emblem {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 7rem; font-weight: 300;
+    color: rgba(200,169,110,0.15);
+    line-height: 1; text-align: center; letter-spacing: -0.04em;
+  }
+  .about-gold-rule { width: 60px; height: 1px; background: var(--gold); }
+  .about-founded { font-size: 0.68rem; letter-spacing: 0.25em; text-transform: uppercase; color: rgba(200,169,110,0.5); }
+
+  .about-content-col {
+    padding: 6rem 5rem;
+    display: flex; flex-direction: column; justify-content: center;
+  }
+
+  .about-body {
+    font-size: 1rem; font-weight: 300; color: rgba(255,255,255,0.65);
+    line-height: 1.9; margin: 1.75rem 0 2.5rem;
+  }
+  .about-body strong { font-weight: 500; color: var(--gold-light); }
+
+  .about-team {
+    display: flex; gap: 1.5rem; flex-wrap: wrap; margin-top: 2.5rem;
+  }
+  .team-member {
+    display: flex; align-items: center; gap: 0.75rem;
+    padding: 0.75rem 1.25rem;
+    border: 1px solid rgba(200,169,110,0.2);
+  }
+  .member-avatar {
+    width: 38px; height: 38px; border-radius: 50%;
+    background: var(--gold);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem; font-weight: 400; color: var(--navy);
+  }
+  .member-name { font-size: 0.82rem; font-weight: 500; color: var(--white); }
+  .member-role { font-size: 0.68rem; color: rgba(255,255,255,0.4); letter-spacing: 0.08em; }
+
+  /* PROCESS */
+  #process { background: var(--white); }
+
+  .process-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    margin-top: 4rem;
+    position: relative;
+  }
+  .process-grid::before {
+    content: '';
+    position: absolute; top: 2.5rem; left: 12.5%; right: 12.5%; height: 1px;
+    background: linear-gradient(to right, transparent, var(--gold), transparent);
+  }
+
+  .process-step { padding: 0 2rem 0; text-align: center; }
+  .process-num {
+    width: 48px; height: 48px;
+    border: 1px solid var(--gold);
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 2rem;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem; font-weight: 400; color: var(--gold);
+    background: var(--white);
+    position: relative; z-index: 1;
+  }
+  .process-step-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.35rem; font-weight: 400; color: var(--text-dark);
+    margin-bottom: 0.75rem;
+  }
+  .process-step-desc { font-size: 0.83rem; font-weight: 300; color: var(--text-muted); line-height: 1.7; }
+
+  /* REVIEWS */
+  #reviews {
+    background: var(--navy);
+    padding: 7rem 4rem;
+  }
+
+  .reviews-header {
+    display: flex; justify-content: space-between; align-items: flex-end;
+    margin-bottom: 4rem;
+  }
+
+  .rating-badge {
+    text-align: right;
+  }
+  .rating-score {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 4rem; font-weight: 300; color: var(--gold-light); line-height: 1;
+  }
+  .rating-stars { color: var(--gold); font-size: 1rem; letter-spacing: 0.1em; margin: 0.25rem 0; }
+  .rating-count { font-size: 0.72rem; color: rgba(255,255,255,0.35); letter-spacing: 0.1em; text-transform: uppercase; }
+
+  .reviews-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 1.5px;
+    background: rgba(200,169,110,0.1);
+    border: 1.5px solid rgba(200,169,110,0.1);
+  }
+
+  .review-card {
+    background: rgba(255,255,255,0.04);
+    padding: 2.25rem 2rem;
+    transition: background 0.3s;
+    position: relative;
+  }
+  .review-card:hover { background: rgba(255,255,255,0.07); }
+  .review-card::before {
+    content: '\201C';
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 5rem; font-weight: 300; color: rgba(200,169,110,0.15);
+    position: absolute; top: 0.5rem; left: 1.25rem; line-height: 1;
+  }
+
+  .review-stars { color: var(--gold); font-size: 0.75rem; margin-bottom: 1rem; letter-spacing: 0.1em; }
+  .review-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.05rem; font-weight: 400; font-style: italic;
+    color: rgba(255,255,255,0.75); line-height: 1.75;
+    margin-bottom: 1.5rem;
+  }
+  .review-author { font-size: 0.75rem; font-weight: 500; color: var(--gold-light); letter-spacing: 0.08em; }
+  .review-date { font-size: 0.68rem; color: rgba(255,255,255,0.3); margin-top: 0.2rem; }
+
+  /* EMERGENCY */
+  .emergency-bar {
+    background: var(--gold);
+    padding: 2.25rem 4rem;
+    display: flex; align-items: center; justify-content: space-between; gap: 2rem; flex-wrap: wrap;
+  }
+  .emerg-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem; font-weight: 400; color: var(--navy); line-height: 1.2;
+  }
+  .emerg-text span { font-style: italic; }
+  .emerg-sub { font-size: 0.78rem; font-weight: 400; color: rgba(13,27,42,0.6); margin-top: 0.3rem; letter-spacing: 0.05em; }
+
+  .btn-emergency {
+    background: var(--navy);
+    color: var(--gold-light);
+    border: none; padding: 1.1rem 2.75rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase;
+    cursor: pointer; transition: all 0.25s; text-decoration: none; display: inline-block;
+    white-space: nowrap;
+  }
+  .btn-emergency:hover { background: var(--navy-mid); transform: translateY(-2px); }
+
+  /* CONTACT */
+  #contact { background: var(--cream); }
+
+  .contact-grid {
+    display: grid; grid-template-columns: 1fr 1.2fr; gap: 6rem;
+    align-items: start; margin-top: 3.5rem;
+  }
+
+  .contact-info-block { margin-bottom: 2.5rem; }
+  .contact-label { font-size: 0.65rem; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.4rem; }
+  .contact-value { font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; font-weight: 400; color: var(--text-dark); }
+  .contact-value a { color: var(--text-dark); text-decoration: none; }
+  .contact-value a:hover { color: var(--gold); }
+  .contact-note { font-size: 0.78rem; color: var(--text-muted); margin-top: 0.3rem; font-weight: 300; }
+
+  .contact-divider { width: 100%; height: 1px; background: var(--border); margin: 2rem 0; }
+
+  .form-row { margin-bottom: 1.25rem; }
+  .form-label { display: block; font-size: 0.68rem; font-weight: 500; letter-spacing: 0.15em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 0.5rem; }
+  .form-input, .form-select, .form-textarea {
+    width: 100%; padding: 0.9rem 1.1rem;
+    background: var(--white); color: var(--text-dark);
+    border: 1px solid rgba(13,27,42,0.12);
+    font-family: 'DM Sans', sans-serif; font-size: 0.9rem; font-weight: 300;
+    outline: none; transition: border-color 0.2s;
+    appearance: none; border-radius: 0;
+  }
+  .form-input:focus, .form-select:focus, .form-textarea:focus { border-color: var(--gold); }
+  .form-textarea { resize: vertical; min-height: 120px; }
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .form-submit {
+    width: 100%; padding: 1.1rem;
+    background: var(--navy); color: var(--gold-light);
+    border: none; font-family: 'DM Sans', sans-serif;
+    font-size: 0.82rem; font-weight: 500; letter-spacing: 0.15em; text-transform: uppercase;
+    cursor: pointer; transition: all 0.25s; margin-top: 0.5rem;
+  }
+  .form-submit:hover { background: var(--navy-light); }
+
+  /* FOOTER */
+  footer {
+    background: var(--navy);
+    border-top: 1px solid rgba(200,169,110,0.15);
+    padding: 3.5rem 4rem 2.5rem;
+  }
+  .footer-inner {
+    display: flex; justify-content: space-between; align-items: flex-start;
+    gap: 3rem; flex-wrap: wrap; margin-bottom: 2.5rem;
+  }
+  .footer-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.35rem; font-weight: 600; color: var(--gold-light); letter-spacing: 0.04em;
+  }
+  .footer-logo span { display: block; font-size: 0.6rem; font-family: 'DM Sans', sans-serif; font-weight: 300; color: var(--gold); letter-spacing: 0.2em; text-transform: uppercase; margin-top: 0.1rem; }
+  .footer-tagline { font-size: 0.8rem; color: rgba(255,255,255,0.3); margin-top: 0.75rem; font-weight: 300; }
+
+  .footer-links { display: flex; flex-direction: column; gap: 0.6rem; }
+  .footer-links a { font-size: 0.78rem; color: rgba(255,255,255,0.45); text-decoration: none; transition: color 0.2s; }
+  .footer-links a:hover { color: var(--gold-light); }
+
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.06);
+    padding-top: 1.75rem;
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;
+  }
+  .footer-copy { font-size: 0.72rem; color: rgba(255,255,255,0.25); }
+  .footer-license {
+    font-size: 0.68rem; color: rgba(200,169,110,0.4);
+    letter-spacing: 0.1em; text-transform: uppercase;
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes scrollPulse {
+    0%, 100% { opacity: 0.4; }
+    50% { opacity: 1; }
+  }
+
+  .reveal {
+    opacity: 0; transform: translateY(28px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible { opacity: 1; transform: none; }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+  .reveal-delay-4 { transition-delay: 0.4s; }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    nav { padding: 1.25rem 2rem; }
+    .nav-links { display: none; }
+    section { padding: 5rem 2rem; }
+    .hero { padding: 7rem 2rem 5rem; }
+    .services-intro { grid-template-columns: 1fr; gap: 1.5rem; }
+    .services-grid { grid-template-columns: 1fr; }
+    #about { grid-template-columns: 1fr; }
+    .about-img-col { min-height: 260px; }
+    .about-content-col { padding: 3.5rem 2rem; }
+    .process-grid { grid-template-columns: 1fr 1fr; gap: 3rem; }
+    .process-grid::before { display: none; }
+    .reviews-grid { grid-template-columns: 1fr; }
+    .reviews-header { flex-direction: column; align-items: flex-start; gap: 1.5rem; }
+    .emergency-bar { flex-direction: column; align-items: flex-start; padding: 2rem; }
+    .contact-grid { grid-template-columns: 1fr; gap: 3rem; }
+    .form-grid { grid-template-columns: 1fr; }
+    .hero-stats { position: static; margin-top: 4rem; justify-content: flex-start; flex-wrap: wrap; }
+    .hero-scroll { display: none; }
+    footer { padding: 3rem 2rem 2rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- CASTLE LOGO SVG (reusable inline) -->
+<template id="castle-svg-tpl">
+<svg viewBox="0 0 220 90" xmlns="http://www.w3.org/2000/svg" aria-label="Atlantic Highlands Castle Logo">
+  <!-- Arched text path -->
+  <defs>
+    <path id="arc" d="M 20,72 A 90,90 0 0,1 200,72"/>
+  </defs>
+  <text font-family="Georgia, serif" font-size="15" font-weight="700" fill="#E2C99A" letter-spacing="1">
+    <textPath href="#arc" startOffset="50%" text-anchor="middle">Atlantic Highlands</textPath>
+  </text>
+  <!-- Castle silhouette -->
+  <!-- Left tower -->
+  <rect x="18" y="36" width="28" height="32" fill="white"/>
+  <rect x="18" y="28" width="7" height="14" fill="white"/>
+  <rect x="29" y="28" width="7" height="14" fill="white"/>
+  <rect x="22" y="33" width="4" height="6" fill="#0D1B2A"/>
+  <rect x="29" y="33" width="4" height="6" fill="#0D1B2A"/>
+  <rect x="26" y="54" width="6" height="14" fill="#0D1B2A"/>
+  <!-- Right tower -->
+  <rect x="174" y="36" width="28" height="32" fill="white"/>
+  <rect x="174" y="28" width="7" height="14" fill="white"/>
+  <rect x="185" y="28" width="7" height="14" fill="white"/>
+  <rect x="178" y="33" width="4" height="6" fill="#0D1B2A"/>
+  <rect x="185" y="33" width="4" height="6" fill="#0D1B2A"/>
+  <rect x="182" y="54" width="6" height="14" fill="#0D1B2A"/>
+  <!-- Center wall -->
+  <rect x="46" y="46" width="128" height="22" fill="white"/>
+  <!-- Battlements center -->
+  <rect x="52" y="38" width="8" height="12" fill="white"/>
+  <rect x="65" y="38" width="8" height="12" fill="white"/>
+  <rect x="78" y="38" width="8" height="12" fill="white"/>
+  <rect x="91" y="38" width="8" height="12" fill="white"/>
+  <rect x="104" y="38" width="8" height="12" fill="white"/>
+  <rect x="117" y="38" width="8" height="12" fill="white"/>
+  <rect x="130" y="38" width="8" height="12" fill="white"/>
+  <rect x="143" y="38" width="8" height="12" fill="white"/>
+  <rect x="156" y="38" width="8" height="12" fill="white"/>
+  <!-- Gate arch -->
+  <rect x="98" y="52" width="14" height="16" rx="6" fill="#0D1B2A"/>
+  <!-- Flag pole center -->
+  <line x1="110" y1="22" x2="110" y2="38" stroke="white" stroke-width="1.5"/>
+  <polygon points="110,22 120,26 110,30" fill="#C8A96E"/>
+  <!-- Blue wave -->
+  <path d="M 10,72 Q 55,66 110,72 Q 165,78 210,72" stroke="#4A90D9" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+  <path d="M 10,76 Q 55,70 110,76 Q 165,82 210,76" stroke="#4A90D9" stroke-width="1.2" fill="none" stroke-linecap="round" opacity="0.5"/>
+</svg>
+</template>
+
+<!-- NAV -->
+<nav>
+  <a href="#home" class="nav-logo">
+    <svg class="nav-logo-svg" viewBox="0 0 220 110" xmlns="http://www.w3.org/2000/svg" overflow="visible">
+      <defs><path id="arc-nav" d="M 15,95 A 95,95 0 0,1 205,95"/></defs>
+      <text font-family="Georgia, serif" font-size="15" font-weight="700" fill="#E2C99A" letter-spacing="1">
+        <textPath href="#arc-nav" startOffset="50%" text-anchor="middle">Atlantic Highlands</textPath>
+      </text>
+      <g transform="translate(0,18)">
+        <rect x="18" y="36" width="28" height="32" fill="white"/>
+        <rect x="18" y="28" width="7" height="14" fill="white"/>
+        <rect x="29" y="28" width="7" height="14" fill="white"/>
+        <rect x="22" y="33" width="4" height="6" fill="#0D1B2A"/>
+        <rect x="29" y="33" width="4" height="6" fill="#0D1B2A"/>
+        <rect x="26" y="54" width="6" height="14" fill="#0D1B2A"/>
+        <rect x="174" y="36" width="28" height="32" fill="white"/>
+        <rect x="174" y="28" width="7" height="14" fill="white"/>
+        <rect x="185" y="28" width="7" height="14" fill="white"/>
+        <rect x="178" y="33" width="4" height="6" fill="#0D1B2A"/>
+        <rect x="185" y="33" width="4" height="6" fill="#0D1B2A"/>
+        <rect x="182" y="54" width="6" height="14" fill="#0D1B2A"/>
+        <rect x="46" y="46" width="128" height="22" fill="white"/>
+        <rect x="52" y="38" width="8" height="12" fill="white"/>
+        <rect x="65" y="38" width="8" height="12" fill="white"/>
+        <rect x="78" y="38" width="8" height="12" fill="white"/>
+        <rect x="91" y="38" width="8" height="12" fill="white"/>
+        <rect x="104" y="38" width="8" height="12" fill="white"/>
+        <rect x="117" y="38" width="8" height="12" fill="white"/>
+        <rect x="130" y="38" width="8" height="12" fill="white"/>
+        <rect x="143" y="38" width="8" height="12" fill="white"/>
+        <rect x="156" y="38" width="8" height="12" fill="white"/>
+        <rect x="98" y="52" width="14" height="16" rx="6" fill="#0D1B2A"/>
+        <line x1="110" y1="22" x2="110" y2="38" stroke="white" stroke-width="1.5"/>
+        <polygon points="110,22 120,26 110,30" fill="#C8A96E"/>
+        <path d="M 10,72 Q 55,66 110,72 Q 165,78 210,72" stroke="#4A90D9" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <path d="M 10,76 Q 55,70 110,76 Q 165,82 210,76" stroke="#4A90D9" stroke-width="1.2" fill="none" stroke-linecap="round" opacity="0.5"/>
+      </g>
+    </svg>
+    <div class="nav-logo-text">
+      <span class="t1">Atlantic Highlands</span>
+      <span class="t2">Plumbing &amp; Heating LLC</span>
+      <span class="t3">Lic# 12066</span>
+    </div>
+  </a>
+  <div class="nav-links">
+    <a href="#services">Services</a>
+    <a href="#about">About</a>
+    <a href="#reviews">Reviews</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <a href="tel:7329396284" class="nav-cta">Call Now</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg-pattern"></div>
+  <div class="hero-accent-line"></div>
+
+  <div class="hero-eyebrow">Atlantic Highlands, NJ — Lic# 12066</div>
+  <!-- Hero castle logo -->
+  <div style="margin-bottom: 2rem; opacity: 0; animation: fadeUp 0.8s 0.1s forwards;">
+    <svg viewBox="0 0 320 155" xmlns="http://www.w3.org/2000/svg" style="height: 130px; width: auto; display: block;" overflow="visible">
+      <defs><path id="arc-hero" d="M 20,130 A 140,140 0 0,1 300,130"/></defs>
+      <text font-family="Georgia, serif" font-size="22" font-weight="700" fill="#E2C99A" letter-spacing="2">
+        <textPath href="#arc-hero" startOffset="50%" text-anchor="middle">Atlantic Highlands</textPath>
+      </text>
+      <g transform="translate(0,28)">
+        <rect x="22" y="50" width="42" height="48" fill="white"/>
+        <rect x="22" y="36" width="11" height="20" fill="white"/>
+        <rect x="37" y="36" width="11" height="20" fill="white"/>
+        <rect x="27" y="44" width="6" height="9" fill="#0D1B2A"/>
+        <rect x="37" y="44" width="6" height="9" fill="#0D1B2A"/>
+        <rect x="34" y="76" width="9" height="22" fill="#0D1B2A"/>
+        <rect x="256" y="50" width="42" height="48" fill="white"/>
+        <rect x="256" y="36" width="11" height="20" fill="white"/>
+        <rect x="271" y="36" width="11" height="20" fill="white"/>
+        <rect x="261" y="44" width="6" height="9" fill="#0D1B2A"/>
+        <rect x="271" y="44" width="6" height="9" fill="#0D1B2A"/>
+        <rect x="277" y="76" width="9" height="22" fill="#0D1B2A"/>
+        <rect x="64" y="64" width="192" height="34" fill="white"/>
+        <rect x="70" y="52" width="12" height="18" fill="white"/>
+        <rect x="88" y="52" width="12" height="18" fill="white"/>
+        <rect x="106" y="52" width="12" height="18" fill="white"/>
+        <rect x="124" y="52" width="12" height="18" fill="white"/>
+        <rect x="142" y="52" width="12" height="18" fill="white"/>
+        <rect x="160" y="52" width="12" height="18" fill="white"/>
+        <rect x="178" y="52" width="12" height="18" fill="white"/>
+        <rect x="196" y="52" width="12" height="18" fill="white"/>
+        <rect x="214" y="52" width="12" height="18" fill="white"/>
+        <rect x="232" y="52" width="12" height="18" fill="white"/>
+        <rect x="147" y="72" width="22" height="26" rx="9" fill="#0D1B2A"/>
+        <line x1="160" y1="28" x2="160" y2="52" stroke="white" stroke-width="2"/>
+        <polygon points="160,28 175,34 160,40" fill="#C8A96E"/>
+        <path d="M 10,98 Q 80,88 160,98 Q 240,108 310,98" stroke="#4A90D9" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+        <path d="M 10,104 Q 80,94 160,104 Q 240,114 310,104" stroke="#4A90D9" stroke-width="1.8" fill="none" stroke-linecap="round" opacity="0.5"/>
+      </g>
+    </svg>
+  </div>
+  <h1 class="hero-title">
+    Trusted Plumbing<br>
+    &amp; Heating — <em>Done Right.</em>
+  </h1>
+  <p class="hero-subtitle">Fast response. Expert installation. Honest pricing.<br>Your home deserves nothing less.</p>
+  <div class="hero-ctas">
+    <a href="#contact" class="btn-primary">Get a Free Estimate</a>
+    <a href="tel:7329396284" class="btn-outline">Call for Emergency Service</a>
+  </div>
+
+  <div class="hero-stats">
+    <div class="stat">
+      <div class="stat-num">15+</div>
+      <div class="stat-label">Years Serving NJ</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">500+</div>
+      <div class="stat-label">Happy Customers</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">4.8★</div>
+      <div class="stat-label">Google Rating</div>
+    </div>
+  </div>
+
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    Scroll
+  </div>
+</section>
+
+<!-- TRUST BAR -->
+<div class="trust-bar">
+  <div class="trust-item"><span class="trust-icon">✓</span> Licensed &amp; Insured · Lic# 12066</div>
+  <div class="trust-item"><span class="trust-icon">✓</span> Same-Day Service Available</div>
+  <div class="trust-item"><span class="trust-icon">✓</span> Upfront Pricing — No Surprises</div>
+  <div class="trust-item"><span class="trust-icon">✓</span> Serving Monmouth County</div>
+  <div class="trust-item"><span class="trust-icon">✓</span> Insurance Claims Welcome</div>
+</div>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="services-intro">
+    <div>
+      <div class="section-label reveal">What We Do</div>
+      <h2 class="section-title reveal reveal-delay-1">Expert Care for<br>Every <em>System</em> in Your Home</h2>
+    </div>
+    <p class="services-desc reveal reveal-delay-2">From emergency repairs to full installations, our team brings professionalism, speed, and craftsmanship to every job. We don't just fix problems — we solve them right the first time.</p>
+  </div>
+
+  <div class="services-grid">
+    <div class="service-card reveal">
+      <div class="sc-num">01</div>
+      <div class="sc-icon">🔥</div>
+      <h3 class="sc-title">Water Heater Installation &amp; Repair</h3>
+      <p class="sc-desc">New installations, replacements, and emergency repairs. Competitive pricing with same-day availability on many jobs.</p>
+    </div>
+    <div class="service-card reveal reveal-delay-1">
+      <div class="sc-num">02</div>
+      <div class="sc-icon">🔧</div>
+      <h3 class="sc-title">Leak Detection &amp; Pipe Repair</h3>
+      <p class="sc-desc">Kitchen, bathroom, sewer, and drain leaks — diagnosed and repaired fast. We protect your home before small leaks become big problems.</p>
+    </div>
+    <div class="service-card reveal reveal-delay-2">
+      <div class="sc-num">03</div>
+      <div class="sc-icon">♨️</div>
+      <h3 class="sc-title">Boiler Service &amp; Heating</h3>
+      <p class="sc-desc">Boiler installation, repair, and emergency response. We keep your home warm when you need it most — day or night.</p>
+    </div>
+    <div class="service-card reveal reveal-delay-1">
+      <div class="sc-num">04</div>
+      <div class="sc-icon">🚿</div>
+      <h3 class="sc-title">Bathroom &amp; Kitchen Plumbing</h3>
+      <p class="sc-desc">Toilet repairs, faucet replacements, fixture upgrades, and drainage solutions for every bathroom and kitchen in your home.</p>
+    </div>
+    <div class="service-card reveal reveal-delay-2">
+      <div class="sc-num">05</div>
+      <div class="sc-icon">🏗️</div>
+      <h3 class="sc-title">Sewer &amp; Drain Services</h3>
+      <p class="sc-desc">From sewer line breaks to stubborn clogs, our team tackles the toughest drain challenges with expert problem-solving and care.</p>
+    </div>
+    <div class="service-card reveal reveal-delay-3">
+      <div class="sc-num">06</div>
+      <div class="sc-icon">📋</div>
+      <h3 class="sc-title">New Construction &amp; Renovations</h3>
+      <p class="sc-desc">Full plumbing and heating systems for new builds and remodels. Clean, efficient, and code-compliant work every time.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-img-col">
+    <div class="about-img-pattern">
+      <svg viewBox="0 0 220 110" xmlns="http://www.w3.org/2000/svg" style="height:120px;width:auto;opacity:0.35;" overflow="visible">
+        <defs><path id="arc-ab" d="M 15,95 A 95,95 0 0,1 205,95"/></defs>
+        <text font-family="Georgia, serif" font-size="15" font-weight="700" fill="white" letter-spacing="1">
+          <textPath href="#arc-ab" startOffset="50%" text-anchor="middle">Atlantic Highlands</textPath>
+        </text>
+        <g transform="translate(0,18)">
+          <rect x="18" y="36" width="28" height="32" fill="white"/>
+          <rect x="18" y="28" width="7" height="14" fill="white"/>
+          <rect x="29" y="28" width="7" height="14" fill="white"/>
+          <rect x="22" y="33" width="4" height="6" fill="#1A2E44"/>
+          <rect x="29" y="33" width="4" height="6" fill="#1A2E44"/>
+          <rect x="26" y="54" width="6" height="14" fill="#1A2E44"/>
+          <rect x="174" y="36" width="28" height="32" fill="white"/>
+          <rect x="174" y="28" width="7" height="14" fill="white"/>
+          <rect x="185" y="28" width="7" height="14" fill="white"/>
+          <rect x="178" y="33" width="4" height="6" fill="#1A2E44"/>
+          <rect x="185" y="33" width="4" height="6" fill="#1A2E44"/>
+          <rect x="182" y="54" width="6" height="14" fill="#1A2E44"/>
+          <rect x="46" y="46" width="128" height="22" fill="white"/>
+          <rect x="52" y="38" width="8" height="12" fill="white"/>
+          <rect x="65" y="38" width="8" height="12" fill="white"/>
+          <rect x="78" y="38" width="8" height="12" fill="white"/>
+          <rect x="91" y="38" width="8" height="12" fill="white"/>
+          <rect x="104" y="38" width="8" height="12" fill="white"/>
+          <rect x="117" y="38" width="8" height="12" fill="white"/>
+          <rect x="130" y="38" width="8" height="12" fill="white"/>
+          <rect x="143" y="38" width="8" height="12" fill="white"/>
+          <rect x="156" y="38" width="8" height="12" fill="white"/>
+          <rect x="98" y="52" width="14" height="16" rx="6" fill="#1A2E44"/>
+          <line x1="110" y1="22" x2="110" y2="38" stroke="white" stroke-width="1.5"/>
+          <polygon points="110,22 120,26 110,30" fill="#C8A96E"/>
+          <path d="M 10,72 Q 55,66 110,72 Q 165,78 210,72" stroke="#4A90D9" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        </g>
+      </svg>
+      <div class="about-gold-rule"></div>
+      <div class="about-founded">Lic# 12066 · Atlantic Highlands, NJ</div>
+    </div>
+  </div>
+  <div class="about-content-col">
+    <div class="section-label reveal" style="color: var(--gold);">About Us</div>
+    <h2 class="section-title section-title-light reveal reveal-delay-1">The People Behind<br><em>Every Great Job</em></h2>
+    <p class="about-body reveal reveal-delay-2">
+      Atlantic Highlands Plumbing &amp; Heating was built on a simple belief: <strong>you deserve a plumber you can actually trust.</strong> Owner Drew leads a team of skilled craftsmen — including Dan, Kyle, Mario, and Connor — who show up on time, explain what they're doing, and take pride in leaving your home better than they found it.
+      <br><br>
+      We've handled everything from midnight boiler emergencies to complex sewer line replacements. Our customers call us back — and send their neighbors — because we deliver on our promises.
+    </p>
+
+    <div class="about-team reveal reveal-delay-3">
+      <div class="team-member">
+        <div class="member-avatar">D</div>
+        <div>
+          <div class="member-name">Drew</div>
+          <div class="member-role">Owner</div>
+        </div>
+      </div>
+      <div class="team-member">
+        <div class="member-avatar">D</div>
+        <div>
+          <div class="member-name">Dan</div>
+          <div class="member-role">Senior Tech</div>
+        </div>
+      </div>
+      <div class="team-member">
+        <div class="member-avatar">K</div>
+        <div>
+          <div class="member-name">Kyle</div>
+          <div class="member-role">Senior Tech</div>
+        </div>
+      </div>
+      <div class="team-member">
+        <div class="member-avatar">M</div>
+        <div>
+          <div class="member-name">Mario</div>
+          <div class="member-role">Installer</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process">
+  <div style="text-align: center; max-width: 620px; margin: 0 auto;">
+    <div class="section-label reveal" style="justify-content: center;">How It Works</div>
+    <h2 class="section-title reveal reveal-delay-1" style="text-align: center;">Simple. Transparent.<br><em>Stress-Free.</em></h2>
+  </div>
+
+  <div class="process-grid">
+    <div class="process-step reveal">
+      <div class="process-num">1</div>
+      <div class="process-step-title">Call or Book Online</div>
+      <p class="process-step-desc">Reach Drew directly by phone or submit a request below. Fast, friendly response — no voicemail maze.</p>
+    </div>
+    <div class="process-step reveal reveal-delay-1">
+      <div class="process-num">2</div>
+      <div class="process-step-title">Get a Fair Estimate</div>
+      <p class="process-step-desc">We come out, assess the job, and give you honest upfront pricing with no hidden fees or surprises.</p>
+    </div>
+    <div class="process-step reveal reveal-delay-2">
+      <div class="process-num">3</div>
+      <div class="process-step-title">We Show Up &amp; Fix It</div>
+      <p class="process-step-desc">Our team arrives on time, does the work right, and cleans up before we leave. Exactly as promised.</p>
+    </div>
+    <div class="process-step reveal reveal-delay-3">
+      <div class="process-num">4</div>
+      <div class="process-step-title">You're Taken Care Of</div>
+      <p class="process-step-desc">We stand behind our work. If something isn't right, Drew makes it right. That's our commitment to you.</p>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews">
+  <div class="reviews-header">
+    <div>
+      <div class="section-label reveal" style="color: var(--gold);">Customer Reviews</div>
+      <h2 class="section-title section-title-light reveal reveal-delay-1">What Our Customers<br><em>Are Saying</em></h2>
+    </div>
+    <div class="rating-badge reveal">
+      <div class="rating-score">4.8</div>
+      <div class="rating-stars">★★★★★</div>
+      <div class="rating-count">Google Reviews</div>
+    </div>
+  </div>
+
+  <div class="reviews-grid">
+    <div class="review-card reveal">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"Dan came in, observed and changed out the pipe in no time. Great experience — definitely would recommend."</p>
+      <div class="review-author">Hope A.</div>
+      <div class="review-date">7 months ago</div>
+    </div>
+    <div class="review-card reveal reveal-delay-1">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"The price they gave me was significantly better than the other two companies I got estimates from. Punctual and left the area cleaner than it was before!"</p>
+      <div class="review-author">Liz M. — Local Guide</div>
+      <div class="review-date">1 year ago</div>
+    </div>
+    <div class="review-card reveal reveal-delay-2">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"Dan and Kyle were exceptional — I thought I was going to be without water for days. They came same day, fixed the leak, and got my water back on."</p>
+      <div class="review-author">Nancy D.</div>
+      <div class="review-date">2 years ago</div>
+    </div>
+    <div class="review-card reveal">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"Drew came over within a couple hours. With 2 little kids at home, I can't thank him enough. He knew exactly what to do and had everything fixed fast."</p>
+      <div class="review-author">JJ C. — Local Guide</div>
+      <div class="review-date">5 years ago</div>
+    </div>
+    <div class="review-card reveal reveal-delay-1">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"Contractors like Dan are rare. He listened, valued my input, and solved a nightmare sewer issue I'd been dealing with for weeks. Truly exceptional."</p>
+      <div class="review-author">Cindy F.</div>
+      <div class="review-date">2 years ago</div>
+    </div>
+    <div class="review-card reveal reveal-delay-2">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"Kyle was knowledgeable, fixed both issues, and explained everything clearly. He knew right away what the problems were. Would absolutely use again."</p>
+      <div class="review-author">Christina F. — Local Guide</div>
+      <div class="review-date">6 years ago</div>
+    </div>
+  </div>
+</section>
+
+<!-- EMERGENCY BAR -->
+<div class="emergency-bar">
+  <div>
+    <div class="emerg-text">Plumbing emergency? <span>We're ready right now.</span></div>
+    <div class="emerg-sub">Available for urgent calls — reach us directly anytime.</div>
+  </div>
+  <a href="tel:7329396284" class="btn-emergency">📞 Call for Emergency Service</a>
+</div>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-label reveal">Get in Touch</div>
+  <h2 class="section-title reveal reveal-delay-1">Request a Free<br><em>Estimate Today</em></h2>
+
+  <div class="contact-grid">
+    <div>
+      <div class="contact-info-block reveal reveal-delay-1">
+        <div class="contact-label">Phone</div>
+        <div class="contact-value"><a href="tel:7329396284">732-939-6284</a></div>
+        <div class="contact-note">Best way to reach us — Drew picks up.</div>
+      </div>
+      <div class="contact-divider"></div>
+      <div class="contact-info-block reveal reveal-delay-2">
+        <div class="contact-label">Service Area</div>
+        <div class="contact-value">Atlantic Highlands &amp; Monmouth County, NJ</div>
+        <div class="contact-note">We serve surrounding areas — just ask.</div>
+      </div>
+      <div class="contact-divider"></div>
+      <div class="contact-info-block reveal reveal-delay-3">
+        <div class="contact-label">Hours</div>
+        <div class="contact-value">Mon–Sat: 7am – 6pm</div>
+        <div class="contact-note">Emergency service available outside regular hours.</div>
+      </div>
+    </div>
+
+    <div class="reveal reveal-delay-2">
+      <div class="form-grid">
+        <div class="form-row">
+          <label class="form-label">First Name</label>
+          <input class="form-input" type="text" placeholder="John">
+        </div>
+        <div class="form-row">
+          <label class="form-label">Last Name</label>
+          <input class="form-input" type="text" placeholder="Smith">
+        </div>
+      </div>
+      <div class="form-row">
+        <label class="form-label">Phone Number</label>
+        <input class="form-input" type="tel" placeholder="(732) 000-0000">
+      </div>
+      <div class="form-row">
+        <label class="form-label">Service Needed</label>
+        <select class="form-select">
+          <option value="">Select a service...</option>
+          <option>Water Heater Installation / Repair</option>
+          <option>Pipe Leak Repair</option>
+          <option>Boiler Service / Heating</option>
+          <option>Bathroom / Kitchen Plumbing</option>
+          <option>Sewer / Drain Service</option>
+          <option>New Construction / Renovation</option>
+          <option>Emergency Service</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="form-row">
+        <label class="form-label">Tell Us About the Job</label>
+        <textarea class="form-textarea" placeholder="Briefly describe what's happening..."></textarea>
+      </div>
+      <button class="form-submit" onclick="handleFormSubmit()">Request Free Estimate →</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div style="display:flex; align-items:center; gap:0.75rem; margin-bottom:0.75rem;">
+        <svg viewBox="0 0 220 110" xmlns="http://www.w3.org/2000/svg" style="height:68px;width:auto;" overflow="visible">
+          <defs><path id="arc-ft" d="M 15,95 A 95,95 0 0,1 205,95"/></defs>
+          <text font-family="Georgia, serif" font-size="15" font-weight="700" fill="#E2C99A" letter-spacing="1">
+            <textPath href="#arc-ft" startOffset="50%" text-anchor="middle">Atlantic Highlands</textPath>
+          </text>
+          <g transform="translate(0,18)">
+            <rect x="18" y="36" width="28" height="32" fill="white"/>
+            <rect x="18" y="28" width="7" height="14" fill="white"/>
+            <rect x="29" y="28" width="7" height="14" fill="white"/>
+            <rect x="22" y="33" width="4" height="6" fill="#0D1B2A"/>
+            <rect x="29" y="33" width="4" height="6" fill="#0D1B2A"/>
+            <rect x="26" y="54" width="6" height="14" fill="#0D1B2A"/>
+            <rect x="174" y="36" width="28" height="32" fill="white"/>
+            <rect x="174" y="28" width="7" height="14" fill="white"/>
+            <rect x="185" y="28" width="7" height="14" fill="white"/>
+            <rect x="178" y="33" width="4" height="6" fill="#0D1B2A"/>
+            <rect x="185" y="33" width="4" height="6" fill="#0D1B2A"/>
+            <rect x="182" y="54" width="6" height="14" fill="#0D1B2A"/>
+            <rect x="46" y="46" width="128" height="22" fill="white"/>
+            <rect x="52" y="38" width="8" height="12" fill="white"/>
+            <rect x="65" y="38" width="8" height="12" fill="white"/>
+            <rect x="78" y="38" width="8" height="12" fill="white"/>
+            <rect x="91" y="38" width="8" height="12" fill="white"/>
+            <rect x="104" y="38" width="8" height="12" fill="white"/>
+            <rect x="117" y="38" width="8" height="12" fill="white"/>
+            <rect x="130" y="38" width="8" height="12" fill="white"/>
+            <rect x="143" y="38" width="8" height="12" fill="white"/>
+            <rect x="156" y="38" width="8" height="12" fill="white"/>
+            <rect x="98" y="52" width="14" height="16" rx="6" fill="#0D1B2A"/>
+            <line x1="110" y1="22" x2="110" y2="38" stroke="white" stroke-width="1.5"/>
+            <polygon points="110,22 120,26 110,30" fill="#C8A96E"/>
+            <path d="M 10,72 Q 55,66 110,72 Q 165,78 210,72" stroke="#4A90D9" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+            <path d="M 10,76 Q 55,70 110,76 Q 165,82 210,76" stroke="#4A90D9" stroke-width="1.2" fill="none" stroke-linecap="round" opacity="0.5"/>
+          </g>
+        </svg>
+        <div>
+          <div class="footer-logo">Atlantic Highlands Plumbing &amp; Heating LLC<span>Lic# 12066 · Atlantic Highlands, NJ</span></div>
+        </div>
+      </div>
+      <p class="footer-tagline">Licensed, insured, and proud to serve Monmouth County.</p>
+    </div>
+    <div>
+      <p style="font-size: 0.65rem; color: rgba(255,255,255,0.25); letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 0.75rem;">Navigation</p>
+      <div class="footer-links">
+        <a href="#services">Services</a>
+        <a href="#about">About Us</a>
+        <a href="#process">How It Works</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+    <div>
+      <p style="font-size: 0.65rem; color: rgba(255,255,255,0.25); letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 0.75rem;">Contact</p>
+      <div class="footer-links">
+        <a href="tel:7329396284">732-939-6284</a>
+        <a href="#contact">Request Estimate</a>
+        <a href="#contact">Emergency Service</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p class="footer-copy">© 2026 Atlantic Highlands Plumbing & Heating LLC. All rights reserved.</p>
+    <p class="footer-license">Lic# 12066 · Atlantic Highlands, NJ · Licensed &amp; Insured</p>
+  </div>
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+  reveals.forEach(el => observer.observe(el));
+
+  // Nav shrink
+  window.addEventListener('scroll', () => {
+    const nav = document.querySelector('nav');
+    if (window.scrollY > 80) {
+      nav.style.padding = '0.9rem 4rem';
+    } else {
+      nav.style.padding = '1.25rem 4rem';
+    }
+  });
+
+  // Form submit
+  function handleFormSubmit() {
+    const btn = document.querySelector('.form-submit');
+    btn.textContent = '✓ Request Sent — We\'ll be in touch!';
+    btn.style.background = '#1a5c3a';
+    btn.disabled = true;
+  }
+</script>
+</body>
+</html>
